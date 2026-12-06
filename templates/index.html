@@ -1,12 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interval Scheduling</title>
+    <title>Otimizador de Agenda</title>
 </head>
 <body>
-    <h1>Otimizador de Agenda</h1>
+    <h1>Adicione suas tarefas com os pesos para organizar a melhor maneira de executá-las</h1>
+
+    <form action="{{ url_for('carregar_preset', nome='contraexemplo_guloso') }}" method="POST">
+        <button type="submit">Exemplo Guloso</button>
+    </form>
+    <form action="{{ url_for('carregar_preset', nome='semana_engenharia') }}" method="POST">
+        <button type="submit">Semana Engenharia</button>
+    </form>
+    <form action="{{ url_for('limpar') }}" method="POST">
+        <button type="submit">Limpar</button>
+    </form>
+    {% with msgs = get_flashed_messages(with_categories=true) %} 
+        {% for cat, texto in msgs %}<div class="alerta alerta-{{ cat }}">{{ texto }}</div>{% endfor %}
+    {% endwith %}
+    <form action="{{ url_for('adicionar') }}" method="POST">
+        <input type="text" name="titulo" required>
+        <select name="dia">
+            {% for d in dias_semana %}
+                <option value="{{ d }}">{{ d }}</option>
+            {% endfor %}
+        </select>
+        <input type="time" name="inicio" required>
+        <input type="time" name="fim" required>
+        <input type="number" name="peso" min="1" required>
+
+        
+        
+        
+        <button type="submit">Enviar</button>
+    </form>
+
+    <div class="resumo">
+        <p>{{ peso_total_geral }} {{ total_aceitas }} {{ total_rejeitadas }}</p>
+    </div>
+    {% if not resultados_por_dia %}
+    <div class="estado-vazio">Nenhuma tarefa cadastrada.</div>
+    
+    {% else %}
+    {% for grupo in resultados_por_dia %}
+    <section class="dia-grupo">
+        <h2>{{ grupo.dia }} - {{ grupo.peso_total }} pts</h2>
+
+        {% for t in grupo.todas_ordenadas %}
+            <div class="tarefa {{ t.status }}">
+                <p>{{ t.inicio }} - {{ t.fim }} | {{ t.titulo }} (Peso: {{ t.peso }})</p>
+                <form action="{{ url_for('remover', task_id=t.id) }}" method="POST">
+                    <button type="submit" class="btn-remover">Remover</button>
+                </form>
+            </div>
+        {% endfor %}
+    </section>
+{% endfor %}
+{% endif %}
     
 </body>
 </html>

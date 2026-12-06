@@ -1,0 +1,395 @@
+:root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --green: #16a34a;
+    --green-bg: #f0fdf4;
+    --green-badge: #dcfce7;
+    --green-text: #166534;
+    --gray: #9ca3af;
+    --gray-bg: #f9fafb;
+    --gray-badge: #e5e7eb;
+    --gray-text: #4b5563;
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+    --info-bg: #eff6ff;
+    --info-border: #bfdbfe;
+    --info-text: #1e40af;
+    --radius: 10px;
+    --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 16px;
+}
+
+h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+form {
+    margin-bottom: 12px;
+}
+
+input,
+select {
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+button {
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--primary);
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+/* Barra de ações rápidas (presets e limpar) */
+.acoes-rapidas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.acoes-rapidas form {
+    margin-bottom: 0;
+}
+
+.btn-secundario {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-secundario:hover {
+    background-color: #f1f5f9;
+}
+
+.btn-perigo {
+    background-color: var(--red);
+    color: #ffffff;
+}
+
+.btn-perigo:hover {
+    background-color: #b91c1c;
+}
+
+/* Alertas (flash messages do Flask) */
+.alerta {
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+.alerta-sucesso {
+    background-color: var(--green-bg);
+    border-color: #bbf7d0;
+    color: var(--green-text);
+}
+
+.alerta-erro {
+    background-color: var(--red-bg);
+    border-color: var(--red-border);
+    color: var(--red);
+}
+
+.alerta-info {
+    background-color: var(--info-bg);
+    border-color: var(--info-border);
+    color: var(--info-text);
+}
+
+/* Resumo geral (3 métricas) */
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.card-resumo {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.card-resumo .rotulo {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.card-resumo .valor {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* Formulário de cadastro */
+.form-adicionar {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+    margin-bottom: 28px;
+}
+
+.form-adicionar input[name="titulo"] {
+    flex: 2 1 220px;
+}
+
+.form-adicionar select[name="dia"] {
+    flex: 1 1 130px;
+}
+
+.form-adicionar input[type="time"] {
+    flex: 0 1 120px;
+}
+
+.form-adicionar input[name="peso"] {
+    flex: 0 1 100px;
+}
+
+.form-adicionar button[type="submit"] {
+    flex: 0 0 auto;
+    padding: 10px 20px;
+}
+
+/* Agrupamento por dia */
+.dia-grupo {
+    margin-bottom: 24px;
+}
+
+.dia-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+}
+
+.dia-peso {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--green-text);
+    background-color: var(--green-badge);
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+/* Cards de tarefa */
+.tarefa {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    border-left-width: 5px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+}
+
+.tarefa.selecionada {
+    background-color: var(--green-bg);
+    border-color: #bbf7d0;
+    border-left-color: var(--green);
+}
+
+.tarefa.descartada {
+    background-color: var(--gray-bg);
+    border-color: var(--border);
+    border-left-color: var(--gray);
+    opacity: 0.72;
+}
+
+.tarefa-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.tarefa-titulo {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text);
+}
+
+.tarefa.descartada .tarefa-titulo {
+    text-decoration: line-through;
+    color: var(--gray-text);
+}
+
+.tarefa-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.tarefa-horario {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.tarefa-peso {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.tarefa-acoes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.tarefa-acoes form {
+    margin-bottom: 0;
+}
+
+.badge-status {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.tarefa.selecionada .badge-status {
+    background-color: var(--green-badge);
+    color: var(--green-text);
+}
+
+.tarefa.descartada .badge-status {
+    background-color: var(--gray-badge);
+    color: var(--gray-text);
+}
+
+.btn-remover {
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    font-size: 0.82rem;
+}
+
+.btn-remover:hover {
+    background-color: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+}
+
+/* Estado vazio */
+.estado-vazio {
+    text-align: center;
+    padding: 36px 20px;
+    background-color: var(--surface);
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    font-size: 0.98rem;
+}
+
+/* Responsividade */
+@media (max-width: 720px) {
+    .resumo {
+        grid-template-columns: 1fr;
+    }
+
+    .form-adicionar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-adicionar input,
+    .form-adicionar select,
+    .form-adicionar button {
+        width: 100%;
+    }
+
+    .tarefa {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tarefa-acoes {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
