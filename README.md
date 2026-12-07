@@ -36,7 +36,7 @@ Este projeto é uma aplicação web local em **Flask** que resolve o problema cl
 
 ## Vídeo de Apresentação
 
-*(Adicionar link do vídeo após a gravação)*
+[YouTube](https://youtu.be/BDgghJfSiSQ)
 
 ## Estrutura do Projeto
 
