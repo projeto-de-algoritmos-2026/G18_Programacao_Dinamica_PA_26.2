@@ -21,7 +21,7 @@ class Tarefa:
     inicio: str
     fim: str
     peso: int
-    dia: str = "Segunda-Feira"
+    dia: str = "Segunda"
     status: str = "pendente"
     inicio_min: int = field(init=False)
     fim_min: int = field(init=False)
